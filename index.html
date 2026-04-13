@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier pédagogique – Les Compétences Psychosociales par le sport</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #E8622A;
+    --orange-light: #fdf0ea;
+    --blue-night: #1a2642;
+    --blue-medium: #2c3e6b;
+    --gray-dark: #3d3d3d;
+    --gray-medium: #6b7280;
+    --gray-light: #f5f6f8;
+    --gray-border: #e2e5ea;
+    --white: #ffffff;
+
+    /* Cognitives — bleu ardoise */
+    --cog-bg:     #eaf1f8;
+    --cog-accent: #2c6a9e;
+    --cog-border: #c5d9ed;
+
+    /* Émotionnelles — rose fuchsia */
+    --emo-bg:     #fdeef4;
+    --emo-accent: #b5305f;
+    --emo-border: #f0c2d5;
+
+    /* Sociales — violet/prune */
+    --soc-bg:     #f3eef8;
+    --soc-accent: #6b3fa0;
+    --soc-border: #d9c7ef;
+
+    /* Phases */
+    --phase1: #1a6b5a;
+    --phase2: #7b3fa0;
+
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--gray-dark);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--blue-night);
+    color: var(--white);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--orange);
+  }
+  .header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 1.2rem;
+  }
+  .header-logo .dot { color: var(--orange); font-size: 1.1rem; }
+  .site-header h1 {
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.25;
+    max-width: 700px;
+    margin: 0 auto .8rem;
+  }
+  .site-header h1 span { color: var(--orange); }
+  .header-meta {
+    font-size: .85rem;
+    color: rgba(255,255,255,.65);
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .header-meta strong { color: rgba(255,255,255,.9); font-weight: 600; }
+
+  /* ── NAV ── */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-border);
+    padding: 0 1rem;
+    display: flex;
+    justify-content: center;
+    gap: .15rem;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .nav-bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .7rem .85rem;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--gray-medium);
+    text-decoration: none;
+    border-bottom: 2.5px solid transparent;
+    transition: color .2s, border-color .2s;
+    white-space: nowrap;
+  }
+  .nav-bar a:hover { color: var(--blue-night); border-bottom-color: var(--orange); }
+  .nav-bar a .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .nav-bar a.cog .nav-dot  { background: var(--cog-accent); }
+  .nav-bar a.emo .nav-dot  { background: var(--emo-accent); }
+  .nav-bar a.soc .nav-dot  { background: var(--soc-accent); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 920px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 3rem 0; }
+  section + section { border-top: 1px solid var(--gray-border); }
+
+  /* ── TYPOGRAPHY ── */
+  h2 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--blue-night);
+    margin-bottom: .3rem;
+    line-height: 1.3;
+  }
+  h2 .emoji { margin-right: .4rem; }
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--blue-night);
+    margin: 1.6rem 0 .5rem;
+    line-height: 1.35;
+  }
+  h4 {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--gray-dark);
+    margin: 1rem 0 .3rem;
+  }
+  p { margin-bottom: .8rem; }
+  ul, ol { margin: .4rem 0 1rem 1.4rem; }
+  li { margin-bottom: .35rem; }
+  strong { font-weight: 600; }
+
+  .section-lead {
+    font-size: .85rem;
+    color: var(--gray-medium);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: .3rem;
+  }
+
+  /* ── INTRO BOXES ── */
+  .def-box {
+    background: var(--gray-light);
+    border-left: 4px solid var(--orange);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+    margin: 1.2rem 0;
+    font-size: .94rem;
+  }
+  .def-box cite {
+    display: block;
+    font-style: normal;
+    font-size: .8rem;
+    color: var(--gray-medium);
+    margin-top: .5rem;
+  }
+
+  /* ── SCHEMA SPF ── */
+  .spf-schema {
+    background: var(--blue-night);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    margin: 1.8rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+  .spf-col { text-align: center; }
+  .spf-col-title {
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .3rem .8rem;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: .9rem;
+  }
+  .spf-col-title.cog { background: var(--cog-accent); }
+  .spf-col-title.emo { background: var(--emo-accent); }
+  .spf-col-title.soc { background: var(--soc-accent); }
+  .spf-col ul { list-style: none; margin: 0; padding: 0; }
+  .spf-col ul li {
+    font-size: .82rem;
+    color: rgba(255,255,255,.8);
+    margin-bottom: .3rem;
+    line-height: 1.4;
+  }
+  .spf-col-sub {
+    font-size: .76rem;
+    font-weight: 600;
+    color: rgba(255,255,255,.55);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    display: block;
+    margin: .5rem 0 .25rem;
+  }
+
+  /* ── PHASE BANNER ── */
+  .phase-banner {
+    border-radius: var(--radius);
+    padding: .75rem 1.2rem;
+    font-size: .9rem;
+    font-weight: 700;
+    margin: 2rem 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--white);
+  }
+  .phase-banner.p1 { background: var(--phase1); }
+  .phase-banner.p2 { background: var(--phase2); }
+  .phase-num {
+    background: rgba(255,255,255,.25);
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .82rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.4rem 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+  }
+  thead { background: var(--blue-night); color: var(--white); }
+  th {
+    text-align: left;
+    padding: .7rem 1rem;
+    font-weight: 600;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  td {
+    padding: .65rem 1rem;
+    border-top: 1px solid var(--gray-border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) { background: var(--gray-light); }
+  .badge {
+    display: inline-block;
+    padding: .15rem .55rem;
+    border-radius: 20px;
+    font-size: .72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge.cog { background: var(--cog-bg); color: var(--cog-accent); }
+  .badge.emo { background: var(--emo-bg); color: var(--emo-accent); }
+  .badge.soc { background: var(--soc-bg); color: var(--soc-accent); }
+  .code-badge {
+    display: inline-block;
+    padding: .1rem .45rem;
+    border-radius: 6px;
+    font-size: .7rem;
+    font-weight: 800;
+    font-family: monospace;
+    margin-right: .25rem;
+    letter-spacing: .02em;
+  }
+  .code-badge.c { background: var(--cog-accent); color: #fff; }
+  .code-badge.e { background: var(--emo-accent); color: #fff; }
+  .code-badge.s { background: var(--soc-accent); color: #fff; }
+
+  /* ── CATEGORY HEADERS ── */
+  .cat-header {
+    padding: 1.8rem 1.6rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 2rem;
+  }
+  .cat-header h2 { color: var(--white); margin-bottom: .3rem; }
+  .cat-header p { color: rgba(255,255,255,.85); margin: 0; font-size: .92rem; }
+  .cat-header.cog { background: var(--cog-accent); }
+  .cat-header.emo { background: var(--emo-accent); }
+  .cat-header.soc { background: var(--soc-accent); }
+
+  /* ── COMPETENCE CARD ── */
+  .comp-card {
+    border-radius: var(--radius-lg);
+    padding: 1.6rem 1.6rem 1.2rem;
+    margin-bottom: 1.8rem;
+    border: 1px solid var(--gray-border);
+  }
+  .comp-card.cog { background: var(--cog-bg); border-color: var(--cog-border); }
+  .comp-card.emo { background: var(--emo-bg); border-color: var(--emo-border); }
+  .comp-card.soc { background: var(--soc-bg); border-color: var(--soc-border); }
+
+  .comp-card .card-title {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: .9rem;
+    border-bottom: 1px solid rgba(0,0,0,.07);
+  }
+  .comp-card .card-icon { font-size: 1.5rem; line-height: 1; flex-shrink: 0; margin-top: .1rem; }
+  .comp-card .card-title-text h3 { margin: 0 0 .15rem; font-size: 1.15rem; }
+  .comp-card .card-title-text .sub-codes { font-size: .78rem; color: var(--gray-medium); }
+
+  /* ── Aptitudes Grid ── */
+  .aptitudes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem;
+    margin-bottom: 1rem;
+  }
+  .apt-item {
+    background: rgba(255,255,255,.65);
+    border-radius: 8px;
+    padding: .55rem .8rem;
+    font-size: .84rem;
+    display: flex;
+    align-items: flex-start;
+    gap: .4rem;
+    line-height: 1.4;
+  }
+
+  /* ── PILLAR ── */
+  .pillar { margin-bottom: 1.1rem; }
+  .pillar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    padding: .2rem .65rem;
+    border-radius: 20px;
+    margin-bottom: .45rem;
+  }
+  .cog .pillar-label { background: rgba(44,106,158,.15); color: var(--cog-accent); }
+  .emo .pillar-label { background: rgba(181,48,95,.15);  color: var(--emo-accent); }
+  .soc .pillar-label { background: rgba(107,63,160,.15); color: var(--soc-accent); }
+
+  .pillar p, .pillar ul { font-size: .9rem; }
+  .pillar ul { margin-left: 1.2rem; }
+
+  .example-box {
+    background: rgba(255,255,255,.7);
+    border-radius: var(--radius);
+    padding: .85rem 1rem;
+    margin: .5rem 0 .2rem;
+  }
+  .example-box ul { margin-bottom: .2rem; }
+  .example-box li { font-size: .88rem; }
+
+  /* ── RESOURCES ── */
+  .resource-list {
+    list-style: none;
+    margin-left: 0;
+    padding: 0;
+  }
+  .resource-list li {
+    padding: .7rem 0;
+    border-bottom: 1px solid var(--gray-border);
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    font-size: .9rem;
+  }
+  .resource-list li:last-child { border-bottom: none; }
+  .resource-list a {
+    color: var(--cog-accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .resource-list a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--blue-night);
+    color: rgba(255,255,255,.55);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .78rem;
+  }
+  .site-footer strong { color: var(--orange); }
+
+  /* ── PRINT ── */
+  @media print {
+    .nav-bar { display: none; }
+    .site-header { padding: 1.5rem; }
+    section { padding: 1.5rem 0; }
+    .comp-card { break-inside: avoid; }
+    body { font-size: 11pt; }
+    .spf-schema { color: #000; background: #eee; }
+    .spf-col-title.cog, .spf-col-title.emo, .spf-col-title.soc { color: #000; }
+    .spf-col ul li { color: #333; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .site-header { padding: 1.8rem 1rem 1.4rem; }
+    .container { padding: 0 1rem; }
+    .comp-card { padding: 1.2rem; }
+    .cat-header { padding: 1.3rem 1.2rem; }
+    h2 { font-size: 1.3rem; }
+    .nav-bar a { padding: .6rem .55rem; font-size: .73rem; }
+    .spf-schema { grid-template-columns: 1fr; }
+    .aptitudes-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header class="site-header">
+  <div class="header-logo">
+    <span>Sport dans la Ville</span>
+    <span class="dot">●</span>
+    <span>Formation</span>
+  </div>
+  <h1>Dossier pédagogique –<br>Les <span>Compétences Psychosociales</span> par le sport</h1>
+  <div class="header-meta">
+    <span>&#128197; <strong>13 avril 2026</strong></span>
+    <span>&#128100; Formateur : <strong>Anthony Godin</strong></span>
+    <span>&#127970; <strong>Sport dans la Ville</strong></span>
+  </div>
+</header>
+
+<!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+<nav class="nav-bar">
+  <a href="#introduction">&#128214; Introduction</a>
+  <a href="#cognitives" class="cog"><span class="nav-dot"></span>CPS Cognitives</a>
+  <a href="#emotionnelles" class="emo"><span class="nav-dot"></span>CPS Émotionnelles</a>
+  <a href="#sociales" class="soc"><span class="nav-dot"></span>CPS Sociales</a>
+  <a href="#ressources">&#128218; Ressources</a>
+</nav>
+
+<main class="container">
+
+<!-- ═══════════════════ INTRODUCTION ═══════════════════ -->
+<section id="introduction">
+  <p class="section-lead">Introduction</p>
+  <h2><span class="emoji">&#128214;</span> Qu'est-ce que les Compétences Psychosociales ?</h2>
+
+  <h3>Définition de référence (Santé publique France, 2022)</h3>
+  <div class="def-box">
+    « Les compétences psychosociales constituent un ensemble cohérent et interrelié de capacités psychologiques (cognitives, émotionnelles et sociales), impliquant des connaissances, des processus intrapsychiques et des comportements spécifiques, qui permettent d'augmenter l'autonomisation et le pouvoir d'agir (<em>empowerment</em>), de maintenir un état de bien-être psychique, de favoriser un fonctionnement individuel optimal et de développer des interactions constructives. »
+    <cite>— Santé publique France, <em>Les compétences psychosociales – Référentiel opérationnel</em>, Tome I, 2022 (mis à jour 2024)</cite>
+  </div>
+
+  <h3>La nouvelle classification SPF 2024 — 3 catégories &amp; 6 compétences générales</h3>
+  <p>La classification opérationnelle de <strong>Santé publique France (2022, mise à jour 2024)</strong> structure les CPS autour de <strong>3 catégories</strong>, chacune déclinée en <strong>2 compétences générales</strong>, elles-mêmes composées d'aptitudes spécifiques codifiées :</p>
+
+  <!-- Schéma SPF -->
+  <div class="spf-schema">
+    <div class="spf-col">
+      <div class="spf-col-title cog">Cognitives</div>
+      <span class="spf-col-sub">C1 — Renforcer sa conscience de soi</span>
+      <ul>
+        <li>C1.1 Accroître sa connaissance de soi et savoir penser de façon critique</li>
+        <li>C1.2 Connaître ses valeurs, besoins et buts et prendre des décisions constructives</li>
+        <li>C1.3 S'auto-évaluer positivement</li>
+        <li>C1.4 Renforcer sa pleine attention</li>
+      </ul>
+      <span class="spf-col-sub">C2 — Renforcer sa maîtrise de soi et son accomplissement</span>
+      <ul>
+        <li>C2.1 Atteindre ses buts personnels</li>
+        <li>C2.2 Gérer ses impulsions</li>
+        <li>C2.3 Résoudre des problèmes de façon créative et efficace et savoir demander de l'aide</li>
+      </ul>
+    </div>
+    <div class="spf-col">
+      <div class="spf-col-title emo">Émotionnelles</div>
+      <span class="spf-col-sub">E1 — Renforcer sa conscience des émotions</span>
+      <ul>
+        <li>E1.1 Comprendre les émotions</li>
+        <li>E1.2 Identifier ses émotions</li>
+      </ul>
+      <span class="spf-col-sub">E2 — Réguler ses émotions et son stress</span>
+      <ul>
+        <li>E2.1 Exprimer ses émotions de façon constructive</li>
+        <li>E2.2 Réguler ses émotions agréables et désagréables</li>
+        <li>E2.3 Comprendre et gérer son stress</li>
+      </ul>
+    </div>
+    <div class="spf-col">
+      <div class="spf-col-title soc">Sociales</div>
+      <span class="spf-col-sub">S1 — Développer des relations constructives</span>
+      <ul>
+        <li>S1.1 Communiquer de façon efficace et positive</li>
+        <li>S1.2 Communiquer de façon empathique</li>
+        <li>S1.3 Développer des liens et des comportements prosociaux</li>
+      </ul>
+      <span class="spf-col-sub">S2 — Résoudre des difficultés relationnelles</span>
+      <ul>
+        <li>S2.1 S'affirmer et résister à la pression sociale par l'assertivité et le refus</li>
+        <li>S2.2 Résoudre les conflits de façon constructive</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Deux phases de développement</h3>
+  <p>La classification SPF 2024 introduit une logique développementale en <strong>deux phases séquentielles</strong>, valable pour chacune des 3 catégories :</p>
+
+  <div class="phase-banner p1">
+    <span class="phase-num">1</span>
+    <span>Phase 1 — Compréhension et acceptation : prendre conscience de soi, de ses émotions, des autres (C1, E1, S1 en partie)</span>
+  </div>
+  <div class="phase-banner p2">
+    <span class="phase-num">2</span>
+    <span>Phase 2 — Régulation et accomplissement : agir, réguler, résoudre et accomplir (C2, E2, S2)</span>
+  </div>
+
+  <h3>Pourquoi développer les CPS chez les jeunes en milieu sportif associatif ?</h3>
+  <p>Les CPS sont reconnues comme un <strong>déterminant clé de la santé et du bien-être</strong>. Dans le cadre de Sport dans la Ville, le contexte sportif et associatif offre un terrain privilégié :</p>
+  <ul>
+    <li><strong>Un cadre structurant et bienveillant</strong> : les séances créent un espace sécurisé pour expérimenter, échouer et progresser.</li>
+    <li><strong>L'apprentissage par l'expérience</strong> : le sport met en jeu le corps, les émotions et les relations dans des situations concrètes et immédiatement vécues.</li>
+    <li><strong>Un levier d'insertion sociale</strong> : assiduité, respect, esprit d'équipe et dépassement de soi sont des compétences transférables à la vie quotidienne et professionnelle.</li>
+    <li><strong>Un facteur de protection</strong> : le développement des CPS réduit les conduites à risques et renforce la résilience.</li>
+    <li><strong>Un accès égalitaire</strong> : en intervenant dans les quartiers prioritaires, l'association touche des jeunes qui n'auraient pas toujours accès à ces apprentissages.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════ CATÉGORIE 1 : CPS COGNITIVES ══════════════ -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section id="cognitives">
+  <div class="cat-header cog">
+    <h2>&#129504; Catégorie 1 — Compétences Psychosociales Cognitives</h2>
+    <p>Les capacités à se connaître, percevoir son environnement, raisonner, décider et s'accomplir.</p>
+  </div>
+
+  <!-- ── Phase 1 ── -->
+  <div class="phase-banner p1">
+    <span class="phase-num">1</span>
+    <span>Phase 1 — Compréhension et acceptation</span>
+  </div>
+
+  <!-- C1 — Renforcer sa conscience de soi -->
+  <div class="comp-card cog">
+    <div class="card-title">
+      <span class="card-icon">&#129300;</span>
+      <div class="card-title-text">
+        <h3>C1 — Renforcer sa conscience de soi</h3>
+        <span class="sub-codes">
+          <span class="code-badge c">C1.1</span> Connaissance de soi &amp; pensée critique &nbsp;|&nbsp;
+          <span class="code-badge c">C1.2</span> Valeurs, besoins, buts &amp; décisions &nbsp;|&nbsp;
+          <span class="code-badge c">C1.3</span> Auto-évaluation positive &nbsp;|&nbsp;
+          <span class="code-badge c">C1.4</span> Pleine attention
+        </span>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Ce que c'est</div>
+      <p>La conscience de soi est la capacité à <strong>s'observer de l'intérieur</strong> : connaître ses forces, ses limites, ses valeurs, ses besoins et ses buts. Elle inclut la <strong>pensée critique</strong> (questionner, analyser), la <strong>pleine attention</strong> (être pleinement présent, sans jugement) et la capacité à <strong>s'auto-évaluer de façon réaliste et bienveillante</strong>.</p>
+      <p><em>Exemple concret :</em> Un jeune qui, après une mauvaise passe, prend le temps de se demander "Est-ce que j'étais concentré ? Ai-je bien observé le jeu ?" plutôt que de se dire "Je suis nul."</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer chez les jeunes ?</div>
+      <p>La conscience de soi est le <strong>point de départ de tout développement personnel</strong>. Sans elle, il est difficile d'identifier ses émotions, de prendre des décisions éclairées ou d'entrer en relation de manière authentique. Elle protège contre le faux estime de soi (gonflé ou effondré) et renforce l'image de soi positive indispensable à la santé mentale.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer par le sport ?</div>
+      <p>Le sport fournit un <strong>retour immédiat sur ses propres performances</strong> : on ressent dans son corps si un geste est bien exécuté, on observe les résultats de ses décisions tactiques. L'éducateur peut guider cette auto-observation et transformer chaque séance en moment de connaissance de soi.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Comment la développer par le sport ?</div>
+      <div class="example-box">
+        <ul>
+          <li><strong>Journal de bord de séance :</strong> En fin de séance, chaque jeune note (ou dit) une chose qu'il a bien faite et une chose à travailler — sans comparaison avec les autres.</li>
+          <li><strong>Auto-arbitrage :</strong> Inviter les jeunes à s'arbitrer eux-mêmes lors d'un match pour développer le regard sur soi et la prise de décision honnête.</li>
+          <li><strong>Pause pleine attention :</strong> 2 minutes d'immobilité en début de séance — fermer les yeux, sentir le sol sous ses pieds, écouter les sons alentour. Ancrage du moment présent.</li>
+          <li><strong>Fixation d'objectif personnel :</strong> Chaque jeune définit en début de séance un micro-objectif personnel (ex. : "je vais demander de l'aide si je ne comprends pas") qu'il évalue à la fin.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Phase 2 ── -->
+  <div class="phase-banner p2">
+    <span class="phase-num">2</span>
+    <span>Phase 2 — Régulation et accomplissement</span>
+  </div>
+
+  <!-- C2 — Renforcer sa maîtrise de soi et son accomplissement -->
+  <div class="comp-card cog">
+    <div class="card-title">
+      <span class="card-icon">&#127919;</span>
+      <div class="card-title-text">
+        <h3>C2 — Renforcer sa maîtrise de soi et son accomplissement</h3>
+        <span class="sub-codes">
+          <span class="code-badge c">C2.1</span> Atteindre ses buts &nbsp;|&nbsp;
+          <span class="code-badge c">C2.2</span> Gérer ses impulsions &nbsp;|&nbsp;
+          <span class="code-badge c">C2.3</span> Résoudre des problèmes &amp; demander de l'aide
+        </span>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Ce que c'est</div>
+      <p>La maîtrise de soi recouvre la capacité à <strong>réguler ses impulsions</strong> (ne pas réagir à chaud), à <strong>persévérer vers ses buts</strong> même face aux obstacles, et à <strong>résoudre des problèmes</strong> de façon créative et efficace. Elle inclut aussi la compétence souvent oubliée de <strong>savoir demander de l'aide</strong> — signe de lucidité, non de faiblesse.</p>
+      <p><em>Exemple concret :</em> Un jeune pénalisé injustement prend une respiration, ne conteste pas l'arbitre, et se concentre sur la suite du match plutôt que de se braquer.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer chez les jeunes ?</div>
+      <p>La maîtrise de soi est l'un des prédicteurs les plus forts de la <strong>réussite scolaire, professionnelle et sociale</strong>. Elle protège contre l'impulsivité (conduites à risques, violence), renforce la capacité à tenir ses engagements et à rebondir après les échecs. Les adolescents dont le cortex préfrontal est encore en développement ont particulièrement besoin d'espaces pour exercer cette maîtrise de façon progressive.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer par le sport ?</div>
+      <p>Le sport confronte en permanence aux <strong>frustrations, aux décisions rapides et aux problèmes tactiques</strong>. C'est un entraînement naturel à l'inhibition des réponses impulsives. L'éducateur peut concevoir des situations de jeu qui amplifient ces défis de manière contrôlée et sécurisante.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Comment la développer par le sport ?</div>
+      <div class="example-box">
+        <ul>
+          <li><strong>Règle du "1 respiration avant de réagir" :</strong> Instituer une règle collective — avant toute contestation ou éclat de voix, on inspire/expire une fois. L'éducateur modélise.</li>
+          <li><strong>Match à contraintes évolutives :</strong> Toutes les 3 minutes, une nouvelle règle s'impose — les jeunes doivent s'adapter en temps réel et résoudre le nouveau problème collectivement.</li>
+          <li><strong>Temps-mort "conseil d'équipe" :</strong> À la mi-temps, pas de consigne du coach — les jeunes analysent eux-mêmes le problème et proposent des solutions. L'éducateur valide ensuite.</li>
+          <li><strong>Carte "demande d'aide" :</strong> Chaque jeune dispose d'une carte symbolique qu'il peut utiliser une fois par séance pour demander de l'aide à l'éducateur ou à un pair — sans jugement.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════ CATÉGORIE 2 : CPS ÉMOTIONNELLES ═══════════ -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section id="emotionnelles">
+  <div class="cat-header emo">
+    <h2>&#128512; Catégorie 2 — Compétences Psychosociales Émotionnelles</h2>
+    <p>Les capacités à identifier, comprendre, exprimer et réguler ses émotions et son stress.</p>
+  </div>
+
+  <!-- ── Phase 1 ── -->
+  <div class="phase-banner p1">
+    <span class="phase-num">1</span>
+    <span>Phase 1 — Compréhension et acceptation</span>
+  </div>
+
+  <!-- E1 — Renforcer sa conscience des émotions -->
+  <div class="comp-card emo">
+    <div class="card-title">
+      <span class="card-icon">&#128262;</span>
+      <div class="card-title-text">
+        <h3>E1 — Renforcer sa conscience des émotions</h3>
+        <span class="sub-codes">
+          <span class="code-badge e">E1.1</span> Comprendre les émotions &nbsp;|&nbsp;
+          <span class="code-badge e">E1.2</span> Identifier ses émotions
+        </span>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Ce que c'est</div>
+      <p>La conscience émotionnelle est la capacité à <strong>comprendre ce que sont les émotions</strong> (leur rôle, leur universalité, leur mécanisme neurobiologique) et à <strong>les identifier en soi-même</strong> en temps réel — les nommer, les localiser dans le corps, en reconnaître les signaux précurseurs.</p>
+      <p><em>Exemple concret :</em> Un jeune qui dit "Je sens que j'ai les épaules qui se contractent et que je serre les dents — je suis en train de m'énerver" plutôt que de passer directement à l'acte impulsif.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer chez les jeunes ?</div>
+      <p>On ne peut réguler que ce qu'on reconnaît. <strong>Nommer une émotion la réduit de 30 à 40 %</strong> en intensité selon les neurosciences (effet labelling — Lieberman et al., 2007). Les jeunes qui savent identifier leurs états émotionnels sont moins submergés, moins impulsifs et mieux armés pour exprimer leurs besoins.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer par le sport ?</div>
+      <p>Le sport est un <strong>amplificateur émotionnel</strong> : les émotions y sont intenses, visibles et socialement partagées. L'éducateur sportif est idéalement placé pour nommer les émotions en direct ("je vois que tu es frustré — c'est logique après cet effort") et créer un lexique émotionnel commun au groupe.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Comment la développer par le sport ?</div>
+      <div class="example-box">
+        <ul>
+          <li><strong>Météo émotionnelle en début de séance :</strong> Chaque jeune exprime en un mot ou une image comment il arrive (ex. : "nuageux", "soleil", "orage"). L'éducateur accueille sans juger.</li>
+          <li><strong>Roue des émotions visible :</strong> Afficher en salle une roue des émotions de base (joie, peur, colère, tristesse, surprise, dégoût) — les nommer lors des moments forts de la séance.</li>
+          <li><strong>Debriefing émotionnel post-match :</strong> "Comment s'est senti ton corps à ce moment-là ?" plutôt que "Qu'est-ce qui s'est passé ?" — centrer sur le ressenti corporel.</li>
+          <li><strong>Observation des adversaires :</strong> Demander aux remplaçants d'observer l'état émotionnel de joueurs ciblés et d'en parler en demi-temps — développe la conscience de soi par le regard sur l'autre.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Phase 2 ── -->
+  <div class="phase-banner p2">
+    <span class="phase-num">2</span>
+    <span>Phase 2 — Régulation et accomplissement</span>
+  </div>
+
+  <!-- E2 — Réguler ses émotions et son stress -->
+  <div class="comp-card emo">
+    <div class="card-title">
+      <span class="card-icon">&#9928;</span>
+      <div class="card-title-text">
+        <h3>E2 — Réguler ses émotions et son stress</h3>
+        <span class="sub-codes">
+          <span class="code-badge e">E2.1</span> Exprimer ses émotions de façon constructive &nbsp;|&nbsp;
+          <span class="code-badge e">E2.2</span> Réguler ses émotions agréables et désagréables &nbsp;|&nbsp;
+          <span class="code-badge e">E2.3</span> Comprendre et gérer son stress
+        </span>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Ce que c'est</div>
+      <p>La régulation émotionnelle est la capacité à <strong>accueillir et moduler ses émotions</strong> — aussi bien les désagréables (colère, peur, tristesse) que les agréables (euphorie, excitation) — pour les exprimer de façon constructive et adaptée au contexte. Elle inclut la <strong>gestion du stress</strong> : comprendre ses déclencheurs, utiliser des stratégies de régulation physiologique et cognitive.</p>
+      <p><em>Exemple concret :</em> Un jeune qui, après un but encaissé en fin de match, prend une respiration, se dit "c'est décevant mais j'ai tout donné" et encourage ses coéquipiers plutôt que de se fermer ou d'exploser.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer chez les jeunes ?</div>
+      <p>La régulation émotionnelle est un <strong>déterminant majeur de la santé mentale et de la réussite sociale</strong>. Les adolescents ont un système limbique très actif et un cortex préfrontal encore immature — ils ont biologiquement tendance à la réactivité émotionnelle. Les entraîner à réguler, c'est accompagner leur développement neurologique.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer par le sport ?</div>
+      <p>Le sport crée des situations de stress contrôlé — compétition, enjeux, pression du groupe — qui sont des <strong>terrains d'entraînement à la régulation</strong>. Contrairement au stress subi en classe ou à la maison, le stress sportif est borné dans le temps, partagé et encadré par un adulte bienveillant.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Comment la développer par le sport ?</div>
+      <div class="example-box">
+        <ul>
+          <li><strong>Respiration cohérence cardiaque :</strong> Enseigner la technique 4-4-6 (inspire 4s, tiens 4s, expire 6s) à utiliser avant un tir au but, une prise de parole ou lors d'une frustration intense.</li>
+          <li><strong>Contrat émotionnel d'équipe :</strong> En début de saison, l'équipe se donne une charte collective ("On a le droit d'être déçu, pas d'insulter" — "Si quelqu'un est énervé, on lui laisse 30 secondes avant de lui parler").</li>
+          <li><strong>Coin de régulation :</strong> Désigner un espace physique (banc, coin de salle) où un jeune peut aller "souffler" 2 minutes sans jugement, puis revenir dans le jeu.</li>
+          <li><strong>Reconnaissance des émotions agréables :</strong> Célébrer explicitement la joie d'une belle action collective — pas seulement le résultat. Apprendre à accueillir les émotions positives avec intensité mesurée.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════ CATÉGORIE 3 : CPS SOCIALES ════════════════ -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section id="sociales">
+  <div class="cat-header soc">
+    <h2>&#129309; Catégorie 3 — Compétences Psychosociales Sociales</h2>
+    <p>Les capacités à interagir de façon constructive, empathique et assertive avec les autres.</p>
+  </div>
+
+  <!-- ── Phase 1 ── -->
+  <div class="phase-banner p1">
+    <span class="phase-num">1</span>
+    <span>Phase 1 — Compréhension et acceptation</span>
+  </div>
+
+  <!-- S1 — Développer des relations constructives -->
+  <div class="comp-card soc">
+    <div class="card-title">
+      <span class="card-icon">&#128483;</span>
+      <div class="card-title-text">
+        <h3>S1 — Développer des relations constructives</h3>
+        <span class="sub-codes">
+          <span class="code-badge s">S1.1</span> Communiquer efficacement et positivement &nbsp;|&nbsp;
+          <span class="code-badge s">S1.2</span> Communiquer de façon empathique &nbsp;|&nbsp;
+          <span class="code-badge s">S1.3</span> Développer des liens et comportements prosociaux
+        </span>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Ce que c'est</div>
+      <p>Cette compétence recouvre trois aptitudes liées : <strong>communiquer avec clarté et bienveillance</strong> (S1.1), <strong>écouter et se mettre à la place de l'autre</strong> (empathie — S1.2), et <strong>créer des liens durables et des comportements prosociaux</strong> — coopération, entraide, solidarité (S1.3).</p>
+      <p><em>Exemple concret :</em> Un jeune qui, après une erreur de son coéquipier, lui dit : "C'est dommage, mais t'as bien défendu tout le match — t'inquiète, on va revenir" plutôt que de l'ignorer ou de le critiquer.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer chez les jeunes ?</div>
+      <p>Des relations saines sont un <strong>facteur de protection majeur</strong> contre l'isolement, le harcèlement et la dépression. Les jeunes qui savent communiquer, coopérer et exprimer de l'empathie construisent un réseau de soutien social essentiel à leur bien-être et à leur insertion professionnelle.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer par le sport ?</div>
+      <p>Le terrain est un <strong>laboratoire relationnel</strong> : il oblige à interagir avec des personnes qu'on n'a pas choisies, à gérer des frustrations partagées, à célébrer ensemble. Dans le cadre de Sport dans la Ville, la mixité des origines et des quartiers amplifie encore la diversité des relations à construire.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Comment la développer par le sport ?</div>
+      <div class="example-box">
+        <ul>
+          <li><strong>Jeu à consigne verbale uniquement :</strong> Interdire les gestes pendant un exercice — seule la voix guide les coéquipiers. Travaille la communication efficace et positive sous contrainte.</li>
+          <li><strong>Changement de rôle :</strong> Faire jouer les meilleurs en défense et les moins à l'aise en attaque — chacun expérimente la difficulté de l'autre et développe l'empathie par l'expérience.</li>
+          <li><strong>Défi coopératif :</strong> Un parcours où l'équipe ne peut réussir que si chaque membre accomplit sa tâche — la victoire est collective ou inexistante.</li>
+          <li><strong>Rituel de fin "merci" :</strong> Chaque jeune cite une action positive d'un coéquipier différent avant de partir — renforce les comportements prosociaux et la reconnaissance.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Phase 2 ── -->
+  <div class="phase-banner p2">
+    <span class="phase-num">2</span>
+    <span>Phase 2 — Régulation et accomplissement</span>
+  </div>
+
+  <!-- S2 — Résoudre des difficultés relationnelles -->
+  <div class="comp-card soc">
+    <div class="card-title">
+      <span class="card-icon">&#9878;</span>
+      <div class="card-title-text">
+        <h3>S2 — Résoudre des difficultés relationnelles</h3>
+        <span class="sub-codes">
+          <span class="code-badge s">S2.1</span> S'affirmer et résister à la pression sociale &nbsp;|&nbsp;
+          <span class="code-badge s">S2.2</span> Résoudre les conflits de façon constructive
+        </span>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Ce que c'est</div>
+      <p>Cette compétence désigne la capacité à <strong>gérer les situations relationnelles difficiles</strong> : savoir dire non, s'affirmer sans agressivité (<strong>assertivité</strong> — S2.1), résister à la pression des pairs, et <strong>résoudre les conflits</strong> de façon constructive en cherchant des solutions acceptables pour toutes les parties (S2.2).</p>
+      <p><em>Exemple concret :</em> Un jeune à qui ses coéquipiers demandent de "tricher" sur le score dit calmement : "Non, c'est pas comme ça qu'on joue ici" — et propose de recommencer le point litigieux.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer chez les jeunes ?</div>
+      <p>L'assertivité et la résolution de conflits sont des <strong>antidotes à la violence et au harcèlement</strong>. Les jeunes qui savent s'affirmer sans agressivité sont moins vulnérables à la manipulation et aux pressions du groupe. La gestion constructive des conflits réduit les tensions dans le groupe et dans les familles.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Pourquoi la développer par le sport ?</div>
+      <p>Le sport génère naturellement des situations de <strong>désaccord, d'injustice perçue et de conflit</strong> (arbitrage contesté, faute non sanctionnée, composition d'équipe). Ces situations sont des opportunités pédagogiques précieuses si elles sont encadrées par un adulte qui aide les jeunes à trouver une issue constructive.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-label">Comment la développer par le sport ?</div>
+      <div class="example-box">
+        <ul>
+          <li><strong>Arbitrage partagé :</strong> Confier l'arbitrage à des jeunes à tour de rôle — ils doivent prendre en compte les ressentis des deux camps et justifier leurs décisions sans se laisser déstabiliser.</li>
+          <li><strong>Médiation par les pairs :</strong> Former deux jeunes "médiateurs" qui interviennent lors des désaccords avant que l'éducateur n'arbitre — posture d'écoute et de recherche de solution.</li>
+          <li><strong>Jeu de rôle "savoir dire non" :</strong> Scénario où un groupe fait pression sur un joueur (jouer un coup déloyal, se moquer d'un autre) — l'objectif est de trouver comment refuser avec assertivité.</li>
+          <li><strong>Protocole de résolution de conflits :</strong> Afficher une procédure en 4 étapes (1. Écouter / 2. Reformuler / 3. Chercher une solution commune / 4. Engager) et l'appliquer à chaque conflit visible sur le terrain.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ══════════════════ RESSOURCES ══════════════════════ -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section id="ressources">
+  <p class="section-lead">Pour aller plus loin</p>
+  <h2><span class="emoji">&#128218;</span> Ressources et références</h2>
+
+  <h3>Documents de référence</h3>
+  <ul class="resource-list">
+    <li>
+      &#128204;
+      <span><strong>Santé publique France</strong> — <em>Les compétences psychosociales. Un référentiel opérationnel à destination des professionnels experts et formateurs CPS. Tome I</em> (2022, mis à jour 2024) —
+      <a href="https://www.santepubliquefrance.fr/maladies-et-traumatismes/sante-mentale/depression-et-anxiete/documents/rapport-synthese/les-competences-psychosociales.-un-referentiel-operationnel-a-destination-des-professionnels-experts-et-formateurs-cps" target="_blank" rel="noopener">Accès en ligne</a></span>
+    </li>
+    <li>
+      &#128204;
+      <span><strong>Promotion Santé BFC</strong> — <em>Guide CPS &amp; Sport</em> (2025) — Ressource pratique pour les éducateurs sportifs avec outils concrets —
+      <a href="https://admin.promotion-sante-bfc.org/wp-content/uploads/2025/02/Guide_CPS_Sport_VF-interactif.pdf" target="_blank" rel="noopener">Télécharger le guide</a></span>
+    </li>
+    <li>
+      &#128204;
+      <span><strong>Bailey, R.</strong> — <em>Activités sportives dans une perspective psychosociale</em> (2005) — Synthèse des données probantes sur l'effet du sport sur les CPS des jeunes —
+      <a href="https://lereseau.co/storage/71/Activites-sportives-dans-une-perspective-psychosociale.pdf" target="_blank" rel="noopener">Accès PDF</a></span>
+    </li>
+    <li>
+      &#128204;
+      <span><strong>Étude SOPHYA</strong> — <em>Le sport organisé développe les compétences sociales et émotionnelles des jeunes</em> (Jeunesse+Sport Suisse, 2024) —
+      <a href="https://www.jugendundsport.ch/fr/une-etude-prouve-lefficacite-du-sport-organise-pour-les-jeunes-en-suisse" target="_blank" rel="noopener">Accès en ligne</a></span>
+    </li>
+    <li>
+      &#128204;
+      <span><strong>Fondation Jeunes en Tête</strong> — <em>Le sport, un vecteur de bien-être pour les ados</em> —
+      <a href="https://fondationjeunesentete.org/ressource/le-sport-un-vecteur-de-bien-etre-pour-les-ados/" target="_blank" rel="noopener">Accès en ligne</a></span>
+    </li>
+    <li>
+      &#128204;
+      <span><strong>Deci, E.L. &amp; Ryan, R.M.</strong> — <em>Théorie de l'autodétermination</em> (1985, 2000) — Référence fondamentale sur la motivation intrinsèque et les besoins psychologiques fondamentaux —
+      <a href="https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_l'autod%C3%A9termination" target="_blank" rel="noopener">Présentation Wikipedia</a></span>
+    </li>
+  </ul>
+
+  <h3>Source principale de la classification</h3>
+  <div class="def-box">
+    <strong>Classification de référence utilisée dans ce dossier :</strong><br>
+    Santé publique France (2022, mise à jour 2024). <em>Représentation schématique des CPS (générales et spécifiques), Figure 1</em> et <em>Tableau 1 — Classification opérationnelle des CPS structurée autour de deux phases de développement</em>. In : <em>Les compétences psychosociales — Référentiel opérationnel, Tome I, p. 13</em>.
+    <cite>Ce référentiel remplace et enrichit la classification initiale de l'OMS (1993/2001) en 10 aptitudes par couples.</cite>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="site-footer">
+  Document pédagogique réalisé pour <strong>Sport dans la Ville</strong> · Formation du 13 avril 2026 ·
+  Formateur : <strong>Anthony Godin</strong> · Classification CPS : Santé publique France, Référentiel 2022 (mise à jour 2024)
+</footer>
+
+</body>
+</html>
